@@ -1,0 +1,13 @@
+export function isEmail(value: string) {
+  return value.includes("@") && value.includes(".");
+}
+
+export function isPhone(value: string) {
+  return /^\+?[0-9 ]+$/.test(value);
+}
+
+export function clamp(value: number, lo: number, hi: number) {
+  if (value < lo) return lo;
+  if (value > hi) return hi;
+  return value;
+}
