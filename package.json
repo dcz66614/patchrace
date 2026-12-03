@@ -1,0 +1,33 @@
+{
+  "description": "PatchRace — local-first patch write-consistency guard (P037): SHA-256 baseline checks, atomic commit via renameat2, and conflict witnesses for Claude Code and OpenCode V2. No runtime dependencies; Node.js >= 24 and Git CLI required.",
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "name": "patchrace",
+  "private": true,
+  "bin": {
+    "patchrace": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/make-cli-entry.mjs",
+    "test:cli": "npm run build && vitest run tests/unit/cli.test.ts tests/integration/cli.test.ts",
+    "probe:commit": "node scripts/probe-commit/probe.mjs",
+    "repro:commit-race": "npm run build && node dist/scripts/repro-commit-race.js",
+    "repro:100": "npm run build && node dist/scripts/repro_100.js",
+    "test:commit": "vitest run tests/integration/commit.test.ts",
+    "test:race": "npm run build && vitest run tests/race/race.test.ts",
+    "verify:docs": "node scripts/verify-docs.mjs",
+    "verify:handoff": "node scripts/verify-handoff.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

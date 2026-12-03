@@ -1,0 +1,8 @@
+{
+  "tool": "patch",
+  "input": {
+    "patchText": "Update File: src/total.ts\n- old\n+ new\n"
+  },
+  "id": "call-patch-malformed-001",
+  "sessionID": "fixture-session-call-patch-malformed-001"
+}

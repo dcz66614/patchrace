@@ -1,0 +1,10 @@
+{
+  "tool": "edit",
+  "input": {
+    "path": "__WORKSPACE__/src/total.ts",
+    "oldString": "  return NOTHING_HERE;",
+    "newString": "  return items.reduce((sum, item) => sum + Math.max(0, item), 0);"
+  },
+  "id": "call-edit-missing-001",
+  "sessionID": "fixture-session-call-edit-missing-001"
+}

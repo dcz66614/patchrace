@@ -1,0 +1,1 @@
+{"cwd":"__WORKSPACE__","hook_event_name":"PreToolUse","permission_mode":"default","session_id":"fixture-session-mcp-001","tool_input":{"entities":[{"entityType":"file","name":"total.ts","observations":["synthetic fixture only"]}]},"tool_name":"mcp__memory__create_entities","transcript_path":"__WORKSPACE__/.claude/transcript-mcp.jsonl"}

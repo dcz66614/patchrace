@@ -1,0 +1,45 @@
+{
+  "id": "R052",
+  "category": "non-overlap",
+  "barrier": "before-check",
+  "seed": 37052,
+  "template": "A",
+  "baseText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 10,
+      "text": "  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-52a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 1,
+      "text": "  return items.reduce((sum, item) => sum + Math.abs(item), 0);"
+    },
+    {
+      "kind": "replace",
+      "line": 6,
+      "text": "  return total(items) / items.length; // human-52h2"
+    }
+  ],
+  "acceptFlow": true,
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "separated edits (distance 4+) -> clean-rebase candidate, user accepts, fresh base, re-commit applies merged",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -8,7 +8,7 @@\n }\n \n export function maxItem(items: number[]) {\n-  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n+  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-52a\n }\n \n export function minItem(items: number[]) {\n",
+  "expected": {
+    "baseSha256": "25b96471d1d3dc52136d7af01b9bafb5639bb93ab74fcd940e63667cbd3a95cc",
+    "proposedSha256": "b42b86072f76d87300cceef7c557d5238d355caac6208f63f444fd355c56ee34",
+    "proposedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-52a\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n",
+    "currentSha256": "42e86e97d34389c6f1e143371f6f74b0f6486cf9409af3dea211f64f2325c9ab",
+    "currentText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + Math.abs(item), 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length; // human-52h2\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n",
+    "decision": "STALE_BASE_CLEAN_REBASE",
+    "mergedSha256": "ec69b8b15613800a6319d12e37b946b22c18979258b72edeeaa931c89ae9cb33",
+    "mergedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + Math.abs(item), 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length; // human-52h2\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-52a\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n",
+    "conflicts": [],
+    "mergedByteExact": true
+  }
+}

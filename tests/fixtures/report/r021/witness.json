@@ -1,0 +1,22 @@
+{
+  "schema": "patchrace.witness/1",
+  "decision": "STALE_BASE_CONFLICT",
+  "conflictCount": 1,
+  "mergedSha256": "d818a86bc9c4cefadcf05d7adba8eefe07907cb29b08c582401f4a585f1e2fed",
+  "conflicts": [
+    {
+      "id": "conflict-1",
+      "startLine": 1,
+      "endLine": 7,
+      "base": [
+        "export function isEmail(value: string) {"
+      ],
+      "current": [
+        "export function isEmail(value: string) { // human-21h"
+      ],
+      "agent": [
+        "export function isEmail(value: string) { // agent-21a"
+      ]
+    }
+  ]
+}

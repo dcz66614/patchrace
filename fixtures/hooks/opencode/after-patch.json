@@ -1,0 +1,14 @@
+{
+  "tool": "patch",
+  "input": {
+    "patchText": "*** Begin Patch\n*** Update File: src/total.ts\n@@ export function total(items: number[]) {\n-  return items.reduce((sum, item) => sum + item, 0);\n+  return items.reduce((sum, item) => sum + Math.max(0, item), 0);\n*** End Patch\n"
+  },
+  "id": "call-patch-001",
+  "sessionID": "fixture-session-call-patch-001",
+  "status": "completed",
+  "result": {
+    "output": "ok",
+    "title": "write",
+    "metadata": {}
+  }
+}

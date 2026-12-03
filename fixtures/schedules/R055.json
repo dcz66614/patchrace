@@ -1,0 +1,40 @@
+{
+  "id": "R055",
+  "category": "non-overlap",
+  "barrier": "before-check",
+  "seed": 37055,
+  "template": "D",
+  "baseText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 23,
+      "text": "} // agent-55"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 17,
+      "text": "export function sumSquares(items: number[]) { // human-55h"
+    }
+  ],
+  "acceptFlow": true,
+  "baseTrailingNewline": false,
+  "proposedTrailingNewline": false,
+  "currentTrailingNewline": false,
+  "notes": "no-trailing-newline clean rebase, then user-accept + re-commit",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -21,4 +21,4 @@\n \n export function product(items: number[]) {\n   return items.reduce((acc, item) => acc * item, 1);\n-}\n\\ No newline at end of file\n+} // agent-55\n\\ No newline at end of file\n",
+  "expected": {
+    "baseSha256": "49245c1a948851e5a15f5ca9cc0a6b0003e72edbe97033ef10095a8068a2a011",
+    "proposedSha256": "b5002d0531071a425d2b66284c6d688e44435e35a4dee6bc0f8da20439e2d2d4",
+    "proposedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n} // agent-55",
+    "currentSha256": "1f285a2854498fa48986dcc3b707cde4637d9d6f2cc9989a9b064b4d9500fa1e",
+    "currentText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) { // human-55h\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}",
+    "decision": "STALE_BASE_CLEAN_REBASE",
+    "mergedSha256": "a144624fe4708844353b6fda6adf811986598fa87fbfa317b94a77a013d34f0a",
+    "mergedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) { // human-55h\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n} // agent-55",
+    "conflicts": [],
+    "mergedByteExact": true
+  }
+}

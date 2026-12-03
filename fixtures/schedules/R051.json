@@ -1,0 +1,40 @@
+{
+  "id": "R051",
+  "category": "non-overlap",
+  "barrier": "before-check",
+  "seed": 37051,
+  "template": "D",
+  "baseText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 10,
+      "text": "  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-51a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 6,
+      "text": "  return total(items) / items.length; // human-51h"
+    }
+  ],
+  "acceptFlow": true,
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "separated edits (distance 2+) -> clean-rebase candidate, user accepts, fresh base, re-commit applies merged",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -8,7 +8,7 @@\n }\n \n export function maxItem(items: number[]) {\n-  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n+  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-51a\n }\n \n export function minItem(items: number[]) {\n",
+  "expected": {
+    "baseSha256": "bbf74dffbde2c248395caedc8822a1ca989377524fdb08ad45de71206740ac29",
+    "proposedSha256": "9c8e31e9329ef3ded03dea7f329e4d1959f556774bf271593ed9eb91c8ba85a6",
+    "proposedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-51a\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}\n",
+    "currentSha256": "f327df0d004b13d1507ddf27b77e170cac8e61be235432062ffe01399c3eb875",
+    "currentText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length; // human-51h\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}\n",
+    "decision": "STALE_BASE_CLEAN_REBASE",
+    "mergedSha256": "82471cf3a11d980def02f66c698e544767b3bcbbd88074aa62ddbae25ba7c8c0",
+    "mergedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length; // human-51h\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity); // agent-51a\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}\n",
+    "conflicts": [],
+    "mergedByteExact": true
+  }
+}

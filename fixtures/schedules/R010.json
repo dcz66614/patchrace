@@ -1,0 +1,40 @@
+{
+  "id": "R010",
+  "category": "clean",
+  "barrier": "none",
+  "seed": 37010,
+  "template": "C",
+  "baseText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 5,
+      "text": "  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-10a"
+    },
+    {
+      "kind": "insert",
+      "at": 4,
+      "text": [
+        "  // agent note 10b"
+      ]
+    }
+  ],
+  "humanOps": [],
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "two-hunk agent patch (replace + insert), no external modification",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -2,8 +2,9 @@\n   return text.trim().replace(/\\s+/g, \" \");\n }\n \n+  // agent note 10b\n export function slugify(text: string) {\n-  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n+  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-10a\n }\n \n export function truncate(text: string, limit: number) {\n",
+  "expected": {
+    "baseSha256": "a1256883d36078ef7168dc7dba0b97de7d30e67bdeae1f546e5e81a580c59004",
+    "proposedSha256": "83cbc14246a0e82a64ed2efe73176b31851bb667d51d627a4d89248653deb541",
+    "proposedText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\n  // agent note 10b\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-10a\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "currentSha256": "a1256883d36078ef7168dc7dba0b97de7d30e67bdeae1f546e5e81a580c59004",
+    "currentText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "decision": "READY",
+    "mergedSha256": "83cbc14246a0e82a64ed2efe73176b31851bb667d51d627a4d89248653deb541",
+    "mergedText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\n  // agent note 10b\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-10a\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "conflicts": [],
+    "mergedByteExact": true
+  }
+}

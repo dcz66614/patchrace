@@ -1,0 +1,40 @@
+{
+  "id": "R050",
+  "category": "non-overlap",
+  "barrier": "before-check",
+  "seed": 37050,
+  "template": "C",
+  "baseText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 5,
+      "text": "  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-50a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 17,
+      "text": "export function countWords(text: string) { // human-50h"
+    }
+  ],
+  "acceptFlow": true,
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "separated edits (distance 5+) -> clean-rebase candidate, user accepts, fresh base, re-commit applies merged",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -3,7 +3,7 @@\n }\n \n export function slugify(text: string) {\n-  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n+  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-50a\n }\n \n export function truncate(text: string, limit: number) {\n",
+  "expected": {
+    "baseSha256": "a1256883d36078ef7168dc7dba0b97de7d30e67bdeae1f546e5e81a580c59004",
+    "proposedSha256": "ef2cc60bfca61ffea22197f1cfbfdf0e3d1ec4c99708a2e9b76ddf2cff0ce5cd",
+    "proposedText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-50a\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "currentSha256": "483380a2703cce82c717b45b9fb9f5a6bb6253343f8a82b8e0f0e003fa1db813",
+    "currentText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) { // human-50h\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "decision": "STALE_BASE_CLEAN_REBASE",
+    "mergedSha256": "22093ee8a42b7cc9d7a957bb917e76df2f5f226906250b94cd13c3c9ad32cc79",
+    "mergedText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\"); // agent-50a\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) { // human-50h\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "conflicts": [],
+    "mergedByteExact": true
+  }
+}

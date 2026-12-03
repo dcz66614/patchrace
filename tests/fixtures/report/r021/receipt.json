@@ -1,0 +1,15 @@
+{
+  "schema": "patchrace.receipt/1",
+  "patchId": "race-r021",
+  "decision": "STALE_BASE_CONFLICT",
+  "baseSha256": "dcdd96c8cbf7942a1a7015cd51d7afb96e0c57a1f5bbe60d48b0742b3247bc65",
+  "observedSha256": "87b16e89725123cfa3bd58411690cf9b04513ba909e32fc74198855de509e0c2",
+  "targetUnchanged": true,
+  "recoverableVersions": [
+    "dcdd96c8cbf7942a1a7015cd51d7afb96e0c57a1f5bbe60d48b0742b3247bc65",
+    "87b16e89725123cfa3bd58411690cf9b04513ba909e32fc74198855de509e0c2",
+    "3fb2314f7901091b45c4caa6dbd7c1ee79864fb3d81af41d1bb90f935a2a752a"
+  ],
+  "provider": "cli",
+  "createdAt": "2026-12-02T21:52:14.154Z"
+}

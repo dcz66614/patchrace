@@ -1,0 +1,16 @@
+{
+  "tool": "edit",
+  "input": {
+    "path": "__WORKSPACE__/src/total.ts",
+    "oldString": "  return items.reduce((sum, item) => sum + item, 0);",
+    "newString": "  return items.reduce((sum, item) => sum + Math.max(0, item), 0);"
+  },
+  "id": "call-edit-001",
+  "sessionID": "fixture-session-call-edit-001",
+  "status": "completed",
+  "result": {
+    "output": "ok",
+    "title": "write",
+    "metadata": {}
+  }
+}

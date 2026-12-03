@@ -1,0 +1,52 @@
+{
+  "id": "R074",
+  "category": "exchange-window",
+  "barrier": "exchange-window",
+  "seed": 37074,
+  "template": "C",
+  "baseText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 14,
+      "text": "  return text.length >= width ? text : \" \".repeat(width - text.length) + text; // agent-74a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 14,
+      "text": "  return text.length >= width ? text : \" \".repeat(width - text.length) + text; // human-74h"
+    }
+  ],
+  "windowKind": "before-exchange",
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "writer lands between step-2 record and the exchange -> displaced != BASE -> rollback, STAGED_ONLY",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -12,7 +12,7 @@\n }\n \n export function padLeft(text: string, width: number) {\n-  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n+  return text.length >= width ? text : \" \".repeat(width - text.length) + text; // agent-74a\n }\n \n export function countWords(text: string) {\n",
+  "expected": {
+    "baseSha256": "a1256883d36078ef7168dc7dba0b97de7d30e67bdeae1f546e5e81a580c59004",
+    "proposedSha256": "1eaa3a7d436513610c8db9eb36a6450c63dbc2bf4741a36068f574116881c35d",
+    "proposedText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text; // agent-74a\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "currentSha256": "dcca65b24b33c4e7877d3a0d4ab0914e0fb26fccc01c3593c06779d98883cdaf",
+    "currentText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text; // human-74h\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "decision": "STALE_BASE_CONFLICT",
+    "mergedSha256": null,
+    "mergedText": null,
+    "conflicts": [
+      {
+        "base": [
+          "  return text.length >= width ? text : \" \".repeat(width - text.length) + text;"
+        ],
+        "current": [
+          "  return text.length >= width ? text : \" \".repeat(width - text.length) + text; // human-74h"
+        ],
+        "agent": [
+          "  return text.length >= width ? text : \" \".repeat(width - text.length) + text; // agent-74a"
+        ]
+      }
+    ],
+    "mergedByteExact": true
+  }
+}

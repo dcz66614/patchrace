@@ -1,0 +1,52 @@
+{
+  "id": "R084",
+  "category": "exchange-window",
+  "barrier": "before-commit",
+  "seed": 37084,
+  "template": "A",
+  "baseText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 13,
+      "text": "export function minItem(items: number[]) { // agent-84a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 13,
+      "text": "export function minItem(items: number[]) { // human-84h"
+    }
+  ],
+  "windowKind": "precheck",
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "writer lands before the commit call -> step-2 precheck refuses, STAGED_ONLY",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -11,6 +11,6 @@\n   return items.reduce((best, item) => Math.max(best, item), -Infinity);\n }\n \n-export function minItem(items: number[]) {\n+export function minItem(items: number[]) { // agent-84a\n   return items.reduce((best, item) => Math.min(best, item), Infinity);\n }\n",
+  "expected": {
+    "baseSha256": "25b96471d1d3dc52136d7af01b9bafb5639bb93ab74fcd940e63667cbd3a95cc",
+    "proposedSha256": "7518e9568adac9155f8b2d2af3ea575a60cfcd073e5d4db7ee70e78a8723a7a1",
+    "proposedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) { // agent-84a\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n",
+    "currentSha256": "ce70099b07832dc6eaa0abc45db707820e6e4e85af49cda5fe6ccfe590bdc5da",
+    "currentText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) { // human-84h\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n",
+    "decision": "STALE_BASE_CONFLICT",
+    "mergedSha256": null,
+    "mergedText": null,
+    "conflicts": [
+      {
+        "base": [
+          "export function minItem(items: number[]) {"
+        ],
+        "current": [
+          "export function minItem(items: number[]) { // human-84h"
+        ],
+        "agent": [
+          "export function minItem(items: number[]) { // agent-84a"
+        ]
+      }
+    ],
+    "mergedByteExact": true
+  }
+}

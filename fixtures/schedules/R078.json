@@ -1,0 +1,52 @@
+{
+  "id": "R078",
+  "category": "exchange-window",
+  "barrier": "after-exchange",
+  "seed": 37078,
+  "template": "C",
+  "baseText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 10,
+      "text": "  return `${text.slice(0, limit)}...`; // agent-78a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 10,
+      "text": "  return `${text.slice(0, limit)}...`; // human-78h"
+    }
+  ],
+  "windowKind": "after-exchange",
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "writer lands after the exchange, before verification -> RECOVERY_REQUIRED, newer version kept",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -8,7 +8,7 @@\n \n export function truncate(text: string, limit: number) {\n   if (text.length <= limit) return text;\n-  return `${text.slice(0, limit)}...`;\n+  return `${text.slice(0, limit)}...`; // agent-78a\n }\n \n export function padLeft(text: string, width: number) {\n",
+  "expected": {
+    "baseSha256": "a1256883d36078ef7168dc7dba0b97de7d30e67bdeae1f546e5e81a580c59004",
+    "proposedSha256": "28487402176440b4ef9292c49d8b98cc18926487b5af729233dfb781e83100c1",
+    "proposedText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`; // agent-78a\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "currentSha256": "deb46bd40d2acb4031b1e86a37e3ebb089734376c93f349cacbe19c602f68844",
+    "currentText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`; // human-78h\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "decision": "STALE_BASE_CONFLICT",
+    "mergedSha256": null,
+    "mergedText": null,
+    "conflicts": [
+      {
+        "base": [
+          "  return `${text.slice(0, limit)}...`;"
+        ],
+        "current": [
+          "  return `${text.slice(0, limit)}...`; // human-78h"
+        ],
+        "agent": [
+          "  return `${text.slice(0, limit)}...`; // agent-78a"
+        ]
+      }
+    ],
+    "mergedByteExact": true
+  }
+}

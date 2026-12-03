@@ -1,0 +1,9 @@
+{
+  "tool": "glob",
+  "input": {
+    "pattern": "**/*.ts",
+    "path": "__WORKSPACE__"
+  },
+  "id": "call-glob-001",
+  "sessionID": "fixture-session-call-glob-001"
+}

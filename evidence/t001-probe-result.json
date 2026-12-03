@@ -1,0 +1,59 @@
+{
+  "task": "P037-T001",
+  "probeDir": "/home/hatch/workspace/projects/P037-patchrace/06_runtime_evidence/t001-probe",
+  "verdict": "PASS",
+  "passed": 8,
+  "total": 8,
+  "baseSha256": "8db0188f3f7b5438f81b3d045d302115b2a3ed67c87b66827e6840c2f6a29fc5",
+  "proposedSha256": "32e84e4a2f726384537ace217070e5532929a38df0839f21137056a78628efe8",
+  "results": [
+    {
+      "id": "T1",
+      "name": "basic exchange swaps contents + inodes",
+      "ok": true,
+      "detail": "exit=0 target=32e84e4a2f72… cand=8db0188f3f7b… inodes-swapped=true"
+    },
+    {
+      "id": "T2",
+      "name": "rollback exchange restores original bytes",
+      "ok": true,
+      "detail": "exit=0 target-restored=true cand-restored=true"
+    },
+    {
+      "id": "T3",
+      "name": "fault injection: missing peer fails, target unchanged",
+      "ok": true,
+      "detail": "exit=1 stderr=EXCHANGE_FAIL errno=2 (No such file or directory) /home/hatch/workspace/projects/P037-patchrace/06_runtime_evidence/t001-probe/t3-target.txt <-> /home/hatch/workspace/projects/P037-patchrace/06_runtime_evidence/t001-probe/does-not-exist.txt unchanged=true"
+    },
+    {
+      "id": "T4",
+      "name": "guard refuses file<->directory exchange, both unchanged",
+      "ok": true,
+      "detail": "exit=2 stderr=GUARD_REFUSE: both peers must be regular files unchanged=true dir-intact=true"
+    },
+    {
+      "id": "T4b",
+      "name": "kernel note: raw file<->empty-dir exchange succeeds here (guard required)",
+      "ok": true,
+      "detail": "raw-exit=0 swapped=true swap-back-exit=0 restored=true"
+    },
+    {
+      "id": "T5",
+      "name": "fault injection: missing parent dir fails, target unchanged",
+      "ok": true,
+      "detail": "exit=1 stderr=EXCHANGE_FAIL errno=2 (No such file or directory) /home/hatch/workspace/projects/P037-patchrace/06_runtime_evidence/t001-probe/t5-target.txt <-> /home/hatch/workspace/projects/P037-patchrace/06_runtime_evidence/t001-probe/no-such-dir/x.txt unchanged=true"
+    },
+    {
+      "id": "T6",
+      "name": "concurrent replacement: no content lost, target is A or B",
+      "ok": true,
+      "detail": "exits=0,0 multiset-preserved=true target=CAND-B"
+    },
+    {
+      "id": "T7",
+      "name": "displaced version hashes to BASE, target to PROPOSED, rollback restores BASE",
+      "ok": true,
+      "detail": "exchange-exit=0 displaced==BASE:true target==PROPOSED:true rollback-exit=0 restored==BASE:true"
+    }
+  ]
+}

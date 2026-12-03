@@ -1,0 +1,54 @@
+{
+  "id": "R069",
+  "category": "overlap",
+  "barrier": "before-check",
+  "seed": 37069,
+  "template": "B",
+  "baseText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value);\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 11,
+      "text": "  return value; // agent-69a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "insert",
+      "at": 11,
+      "text": [
+        "  // human note 69h"
+      ]
+    }
+  ],
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "human inserts at the START of the agent span -> conflict",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -9,5 +9,5 @@\n export function clamp(value: number, lo: number, hi: number) {\n   if (value < lo) return lo;\n   if (value > hi) return hi;\n-  return value;\n+  return value; // agent-69a\n }\n",
+  "expected": {
+    "baseSha256": "dcdd96c8cbf7942a1a7015cd51d7afb96e0c57a1f5bbe60d48b0742b3247bc65",
+    "proposedSha256": "04acc5bf9a577560f3849624100e0495af7b94e59c1ba9d6edb494f7b6708382",
+    "proposedText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value);\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value; // agent-69a\n}\n",
+    "currentSha256": "8dbb5689474718d98e46beee408ee598ebdad4c039e1c02fbe11e1b38b8d0bc1",
+    "currentText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value);\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  // human note 69h\n  return value;\n}\n",
+    "decision": "STALE_BASE_CONFLICT",
+    "mergedSha256": null,
+    "mergedText": null,
+    "conflicts": [
+      {
+        "base": [
+          "  return value;"
+        ],
+        "current": [
+          "  // human note 69h",
+          "  return value;"
+        ],
+        "agent": [
+          "  return value; // agent-69a"
+        ]
+      }
+    ],
+    "mergedByteExact": true
+  }
+}

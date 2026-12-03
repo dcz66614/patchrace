@@ -1,0 +1,51 @@
+{
+  "id": "R025",
+  "category": "stale",
+  "barrier": "before-check",
+  "seed": 37025,
+  "template": "B",
+  "baseText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value);\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 5,
+      "text": "  return /^\\+?[0-9 ]+$/.test(value); // agent-25a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 5,
+      "text": "  return /^\\+?[0-9 ]+$/.test(value); // human-25h"
+    }
+  ],
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "human edits the SAME line differently -> conflict",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -3,7 +3,7 @@\n }\n \n export function isPhone(value: string) {\n-  return /^\\+?[0-9 ]+$/.test(value);\n+  return /^\\+?[0-9 ]+$/.test(value); // agent-25a\n }\n \n export function clamp(value: number, lo: number, hi: number) {\n",
+  "expected": {
+    "baseSha256": "dcdd96c8cbf7942a1a7015cd51d7afb96e0c57a1f5bbe60d48b0742b3247bc65",
+    "proposedSha256": "ccc578c75564f3c18eaad5bdfbdc81e341329df3ce7a431187559fc4892e347a",
+    "proposedText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value); // agent-25a\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+    "currentSha256": "bee030bdf7f4f719dbae9a08051522051aea5ae70cb9d58ac17fc8d00019336f",
+    "currentText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value); // human-25h\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+    "decision": "STALE_BASE_CONFLICT",
+    "mergedSha256": null,
+    "mergedText": null,
+    "conflicts": [
+      {
+        "base": [
+          "  return /^\\+?[0-9 ]+$/.test(value);"
+        ],
+        "current": [
+          "  return /^\\+?[0-9 ]+$/.test(value); // human-25h"
+        ],
+        "agent": [
+          "  return /^\\+?[0-9 ]+$/.test(value); // agent-25a"
+        ]
+      }
+    ],
+    "mergedByteExact": true
+  }
+}

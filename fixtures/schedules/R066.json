@@ -1,0 +1,51 @@
+{
+  "id": "R066",
+  "category": "overlap",
+  "barrier": "before-check",
+  "seed": 37066,
+  "template": "C",
+  "baseText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text;\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 9,
+      "text": "  if (text.length <= limit) return text; // agent-66a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 9,
+      "text": "  if (text.length <= limit) return text; // human-66h"
+    }
+  ],
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "same line, different text -> conflict",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -7,7 +7,7 @@\n }\n \n export function truncate(text: string, limit: number) {\n-  if (text.length <= limit) return text;\n+  if (text.length <= limit) return text; // agent-66a\n   return `${text.slice(0, limit)}...`;\n }\n \n",
+  "expected": {
+    "baseSha256": "a1256883d36078ef7168dc7dba0b97de7d30e67bdeae1f546e5e81a580c59004",
+    "proposedSha256": "d7debafe7e6d5dad8cccc1568660c24ff4cbb0309b39c65777b3fb64ffe9ab19",
+    "proposedText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text; // agent-66a\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "currentSha256": "8809df986a45480b637bc03bfd7764c993ca9647a5c0547fe276b86dd4c0bc14",
+    "currentText": "export function trimAll(text: string) {\n  return text.trim().replace(/\\s+/g, \" \");\n}\n\nexport function slugify(text: string) {\n  return trimAll(text).toLowerCase().replace(/[^a-z0-9]+/g, \"-\");\n}\n\nexport function truncate(text: string, limit: number) {\n  if (text.length <= limit) return text; // human-66h\n  return `${text.slice(0, limit)}...`;\n}\n\nexport function padLeft(text: string, width: number) {\n  return text.length >= width ? text : \" \".repeat(width - text.length) + text;\n}\n\nexport function countWords(text: string) {\n  return trimAll(text).split(\" \").filter(Boolean).length;\n}\n",
+    "decision": "STALE_BASE_CONFLICT",
+    "mergedSha256": null,
+    "mergedText": null,
+    "conflicts": [
+      {
+        "base": [
+          "  if (text.length <= limit) return text;"
+        ],
+        "current": [
+          "  if (text.length <= limit) return text; // human-66h"
+        ],
+        "agent": [
+          "  if (text.length <= limit) return text; // agent-66a"
+        ]
+      }
+    ],
+    "mergedByteExact": true
+  }
+}

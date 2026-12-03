@@ -1,0 +1,9 @@
+{
+  "tool": "shell",
+  "input": {
+    "command": "echo hi",
+    "workdir": "__WORKSPACE__"
+  },
+  "id": "call-shell-001",
+  "sessionID": "fixture-session-call-shell-001"
+}

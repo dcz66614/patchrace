@@ -1,0 +1,1 @@
+{"cwd":"__WORKSPACE__","hook_event_name":"PreToolUse","permission_mode":"default","session_id":"fixture-session-bash-001","tool_input":{"command":"sed -i 's/item, 0/item, 1/' src/total.ts","description":"edit the file with sed (bypasses PatchRace)"},"tool_name":"Bash","transcript_path":"__WORKSPACE__/.claude/transcript-bash.jsonl"}

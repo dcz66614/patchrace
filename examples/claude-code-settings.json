@@ -1,0 +1,1 @@
+{"hooks":{"PostToolUse":[{"hooks":[{"command":"node /path/to/patchrace/dist/src/adapters/claude-code.js --hook-event PostToolUse","type":"command"}],"matcher":"Write|Edit"}],"PreToolUse":[{"hooks":[{"command":"node /path/to/patchrace/dist/src/adapters/claude-code.js --hook-event PreToolUse","type":"command"}],"matcher":"*"}]}}

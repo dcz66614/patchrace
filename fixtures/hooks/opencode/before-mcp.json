@@ -1,0 +1,8 @@
+{
+  "tool": "mcp__filesystem__read_text_file",
+  "input": {
+    "path": "__WORKSPACE__/src/total.ts"
+  },
+  "id": "call-mcp-001",
+  "sessionID": "fixture-session-call-mcp-001"
+}

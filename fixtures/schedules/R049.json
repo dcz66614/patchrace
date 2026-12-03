@@ -1,0 +1,40 @@
+{
+  "id": "R049",
+  "category": "non-overlap",
+  "barrier": "before-check",
+  "seed": 37049,
+  "template": "B",
+  "baseText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value);\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 5,
+      "text": "  return /^\\+?[0-9 ]+$/.test(value); // agent-49a"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "replace",
+      "line": 1,
+      "text": "  return value.includes(\"@\") && value.includes(\".\"); // human-49h"
+    }
+  ],
+  "acceptFlow": true,
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "separated edits (distance 4+) -> clean-rebase candidate, user accepts, fresh base, re-commit applies merged",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -3,7 +3,7 @@\n }\n \n export function isPhone(value: string) {\n-  return /^\\+?[0-9 ]+$/.test(value);\n+  return /^\\+?[0-9 ]+$/.test(value); // agent-49a\n }\n \n export function clamp(value: number, lo: number, hi: number) {\n",
+  "expected": {
+    "baseSha256": "dcdd96c8cbf7942a1a7015cd51d7afb96e0c57a1f5bbe60d48b0742b3247bc65",
+    "proposedSha256": "ad2167717bf3047efc9026b1780d696f1ba170556797c8f1a7e28b14a2ed23dc",
+    "proposedText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\");\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value); // agent-49a\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+    "currentSha256": "8ab75c5a048ff34eeb7a3ad81e8741969bcf067b5cc4451d88d6684fd8586bfe",
+    "currentText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\"); // human-49h\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value);\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+    "decision": "STALE_BASE_CLEAN_REBASE",
+    "mergedSha256": "6d561ed7d64dd918a6e9d93a7472ca7bc0fc89158f97829e3dcdcf5acfb8d005",
+    "mergedText": "export function isEmail(value: string) {\n  return value.includes(\"@\") && value.includes(\".\"); // human-49h\n}\n\nexport function isPhone(value: string) {\n  return /^\\+?[0-9 ]+$/.test(value); // agent-49a\n}\n\nexport function clamp(value: number, lo: number, hi: number) {\n  if (value < lo) return lo;\n  if (value > hi) return hi;\n  return value;\n}\n",
+    "conflicts": [],
+    "mergedByteExact": true
+  }
+}

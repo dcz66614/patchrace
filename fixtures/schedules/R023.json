@@ -1,0 +1,48 @@
+{
+  "id": "R023",
+  "category": "stale",
+  "barrier": "before-check",
+  "seed": 37023,
+  "template": "D",
+  "baseText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + item, 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}\n",
+  "agentOps": [
+    {
+      "kind": "replace",
+      "line": 1,
+      "text": "  return items.reduce((sum, item) => sum + Math.max(0, item), 0);"
+    }
+  ],
+  "humanOps": [
+    {
+      "kind": "delete",
+      "line": 1
+    }
+  ],
+  "baseTrailingNewline": true,
+  "proposedTrailingNewline": true,
+  "currentTrailingNewline": true,
+  "notes": "human DELETES the line the agent modified -> conflict",
+  "patchText": "--- a/total.ts\n+++ b/total.ts\n@@ -1,5 +1,5 @@\n export function total(items: number[]) {\n-  return items.reduce((sum, item) => sum + item, 0);\n+  return items.reduce((sum, item) => sum + Math.max(0, item), 0);\n }\n \n export function average(items: number[]) {\n",
+  "expected": {
+    "baseSha256": "bbf74dffbde2c248395caedc8822a1ca989377524fdb08ad45de71206740ac29",
+    "proposedSha256": "c3f06ce013a905beb9001a9f33d802ec07003a2079ea87c9955153ac2b79150a",
+    "proposedText": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + Math.max(0, item), 0);\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}\n",
+    "currentSha256": "4f353375ee3bca91021d659f667c669b3b3fbb2009e1b42b24587579a3efc6f1",
+    "currentText": "export function total(items: number[]) {\n}\n\nexport function average(items: number[]) {\n  if (items.length === 0) return 0;\n  return total(items) / items.length;\n}\n\nexport function maxItem(items: number[]) {\n  return items.reduce((best, item) => Math.max(best, item), -Infinity);\n}\n\nexport function minItem(items: number[]) {\n  return items.reduce((best, item) => Math.min(best, item), Infinity);\n}\n\nexport function sumSquares(items: number[]) {\n  return items.reduce((sum, item) => sum + item * item, 0);\n}\n\nexport function product(items: number[]) {\n  return items.reduce((acc, item) => acc * item, 1);\n}\n",
+    "decision": "STALE_BASE_CONFLICT",
+    "mergedSha256": null,
+    "mergedText": null,
+    "conflicts": [
+      {
+        "base": [
+          "  return items.reduce((sum, item) => sum + item, 0);"
+        ],
+        "current": [],
+        "agent": [
+          "  return items.reduce((sum, item) => sum + Math.max(0, item), 0);"
+        ]
+      }
+    ],
+    "mergedByteExact": true
+  }
+}

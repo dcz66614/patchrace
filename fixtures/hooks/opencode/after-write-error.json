@@ -1,0 +1,13 @@
+{
+  "tool": "write",
+  "input": {
+    "path": "__WORKSPACE__/src/total.ts",
+    "content": "export function total(items: number[]) {\n  return items.reduce((sum, item) => sum + Math.max(0, item), 0);\n}\n"
+  },
+  "id": "call-write-001",
+  "sessionID": "fixture-session-call-write-001",
+  "status": "error",
+  "error": {
+    "message": "tool failed"
+  }
+}

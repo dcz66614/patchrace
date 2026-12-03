@@ -1,0 +1,1 @@
+{"cwd":"__WORKSPACE__","hook_event_name":"PreToolUse","permission_mode":"default","session_id":"fixture-session-read-001","tool_input":{"file_path":"__WORKSPACE__/src/total.ts"},"tool_name":"Read","transcript_path":"__WORKSPACE__/.claude/transcript-read.jsonl"}
